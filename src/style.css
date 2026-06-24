@@ -107,3 +107,52 @@ body {
 .droplet.active:hover {
   background: #b5dcf9;
 }
+
+/* Achievement rate */
+.achievement-rate {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Print layout */
+@media print {
+  /* Hide navigation and print buttons */
+  .nav-btn,
+  .print-btn {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    margin: 0;
+    padding: 0;
+    min-height: auto;
+    display: block;
+  }
+
+  #app {
+    max-width: none;
+    width: 100%;
+  }
+
+  .week-title {
+    font-size: 20px;
+  }
+
+  .week-grid {
+    gap: 5px;
+  }
+
+  .day-column {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .achievement-rate {
+    margin-top: 20px;
+    page-break-inside: avoid;
+  }
+}

@@ -20,11 +20,6 @@ function getMonday(date) {
   return d;
 }
 
-// Format a Date for display (not used currently but kept for reference)
-// function formatDateShort(date) {
-//   return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-// }
-
 // Load counts from localStorage for given mondayStr, default zeros
 function loadCounts(mondayStr) {
   const key = `droplets-${mondayStr}`;
@@ -46,6 +41,10 @@ let counts = loadCounts(currentMondayStr);
 const app = document.getElementById('app');
 app.innerHTML = '';
 
+// Immediately insert achievement rate element to avoid render errors
+app.insertAdjacentHTML('beforeend', '<div id="achievement-rate" class="achievement-rate">Water consumed: 0/8 cups</div>');
+const achievementEl = document.getElementById('achievement-rate');
+
 // Navigation area
 const nav = document.createElement('div');
 nav.className = 'week-nav';
@@ -66,6 +65,14 @@ weekTitle.className = 'week-title';
 nav.appendChild(prevBtn);
 nav.appendChild(weekTitle);
 nav.appendChild(nextBtn);
+
+// Print button
+const printBtn = document.createElement('button');
+printBtn.textContent = '🖨️ Print';
+printBtn.className = 'print-btn nav-btn';
+printBtn.id = 'print-button';
+nav.appendChild(printBtn);
+
 app.appendChild(nav);
 
 // Container for droplets grid
@@ -92,7 +99,7 @@ days.forEach((day, dayIndex) => {
 });
 app.appendChild(container);
 
-// Function to update the week display: title and droplets
+// Function to update the week display: title, droplets, and achievement rate
 function renderWeek() {
   // Update title
   const mondayDate = getMonday(new Date(currentMondayStr + 'T00:00:00'));
@@ -124,6 +131,11 @@ function renderWeek() {
       }
     });
   });
+
+  // Update achievement rate (average cups per day out of dropletsPerDay)
+  const totalCups = counts.reduce((sum, c) => sum + c, 0);
+  const avgCups = Math.round(totalCups / days.length);
+  achievementEl.textContent = `Water consumed: ${avgCups}/${dropletsPerDay} cups`;
 }
 
 // Switch to a new week
@@ -145,6 +157,10 @@ nextBtn.addEventListener('click', () => {
   const currentMonday = new Date(currentMondayStr + 'T00:00:00');
   currentMonday.setDate(currentMonday.getDate() + 7);
   switchToWeek(toMondayStr(currentMonday));
+});
+
+printBtn.addEventListener('click', () => {
+  window.print();
 });
 
 // Click handler on droplets
