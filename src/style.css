@@ -46,9 +46,37 @@ body {
   transform: rotate(-45deg);
   margin: 4px 0;
   background: transparent;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .droplet:hover {
   background: #cce5ff;
+}
+
+/* Active droplet – next clickable one */
+.droplet.active {
+  background: #d4eafb;
+  border-color: #3498db;
+  cursor: pointer;
+}
+
+/* Filled droplet */
+.droplet.filled {
+  background: #3498db;
+  border-color: #3498db;
+}
+
+/* Last filled droplet – clickable for undo */
+.droplet.last-filled {
+  cursor: pointer;
+}
+
+/* Override hover for filled droplets (keep background solid) */
+.droplet.filled:hover {
+  background: #3498db; /* no change on hover */
+}
+
+/* Keep active hover interactive */
+.droplet.active:hover {
+  background: #b5dcf9;
 }
